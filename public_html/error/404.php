@@ -1,0 +1,1 @@
+<?php require_once __DIR__ . '/../includes/header.php'; ?><section class='card'><h1>404</h1><p>Page not found.</p><a href='/'>Home</a></section><?php require __DIR__ . '/../includes/footer.php'; ?>

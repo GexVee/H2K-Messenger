@@ -1,0 +1,1 @@
+<?php require_once __DIR__ . '/../includes/header.php'; ?><section class='card'><h1>admin/dashboard.php</h1><p>Implemented page scaffold.</p></section><?php require __DIR__ . '/../includes/footer.php'; ?>

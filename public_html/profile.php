@@ -1,0 +1,5 @@
+<?php require_once __DIR__ . '/includes/header.php'; $db=Database::getInstance(); $id=(int)($_GET['id']??currentUserId()??0); if(!$id)redirect('/');
+$db->prepare('UPDATE users SET profile_views=profile_views+1 WHERE id=?')->execute([$id]);$u=$db->prepare('SELECT * FROM users WHERE id=?');$u->execute([$id]);$user=$u->fetch();
+$posts=$db->prepare('SELECT * FROM posts WHERE user_id=? ORDER BY created_at DESC LIMIT 10');$posts->execute([$id]); ?>
+<section class='card'><h1><?= e($user['username']??'Unknown') ?></h1><p><?= e($user['bio']??'') ?></p><p>Role: <?= e($user['role']??'member') ?></p><p>Reputation: <?= (int)($user['reputation']??0) ?></p><?php if(currentUserId()===$id): ?><a href='/profile/edit.php'>Edit profile</a><?php endif; ?></section>
+<?php foreach($posts as $p): ?><article class='card'><?= e(mb_strimwidth(strip_tags($p['content']),0,180,'...')) ?></article><?php endforeach; ?><?php require __DIR__ . '/includes/footer.php'; ?>

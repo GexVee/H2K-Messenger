@@ -1,0 +1,4 @@
+<?php require_once __DIR__ . '/includes/header.php'; $db=Database::getInstance();
+if($_SERVER['REQUEST_METHOD']==='POST' && validateCsrfToken($_POST['csrf']??'')){ $u=sanitize($_POST['username']??'');$e=sanitize($_POST['email']??'');$p=$_POST['password']??'';
+if($u&&filter_var($e,FILTER_VALIDATE_EMAIL)&&strlen($p)>=8){$s=$db->prepare("INSERT INTO users(username,email,password,role) VALUES(?,?,?,'member')");$s->execute([$u,$e,password_hash($p,PASSWORD_DEFAULT)]);loginUser((int)$db->lastInsertId());@mail($e,'Welcome to H2K','Your account is ready.');redirect('/');}}
+?><section class='card'><h1>Register</h1><form method='post'><input type='hidden' name='csrf' value='<?= e(generateCsrfToken()) ?>'><input name='username' required><input type='email' name='email' required><input type='password' name='password' required><button>Register</button></form></section><?php require __DIR__ . '/includes/footer.php'; ?>

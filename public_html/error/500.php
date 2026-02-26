@@ -1,0 +1,1 @@
+<?php error_log('500 error'); require_once __DIR__ . '/../includes/header.php'; ?><section class='card'><h1>500</h1><p>Server error.</p></section><?php require __DIR__ . '/../includes/footer.php'; ?>
