@@ -1,0 +1,1 @@
+window.H2KEmoji={pick:(cb)=>{const e=prompt('Emoji','😀');if(e&&cb)cb(e);}};

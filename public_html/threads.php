@@ -1,0 +1,3 @@
+<?php require_once __DIR__ . '/includes/header.php'; $db=Database::getInstance(); $page=max(1,(int)($_GET['page']??1));$offset=($page-1)*10;
+$st=$db->prepare("SELECT t.*, (SELECT COUNT(*) FROM posts p WHERE p.thread_id=t.id) replies FROM threads t JOIN users u ON u.id=t.created_by WHERE u.role='owner' ORDER BY t.is_pinned DESC,t.created_at DESC LIMIT 10 OFFSET $offset");$st->execute();$rows=$st->fetchAll();?>
+<section class='card'><h1>Threads (Owner-created only)</h1><?php foreach($rows as $r): ?><p><a href='/thread.php?id=<?= (int)$r['id'] ?>'><?= e($r['title']) ?></a> | Replies <?= (int)$r['replies'] ?> | Views <?= (int)$r['views'] ?></p><?php endforeach; ?></section><?php require __DIR__ . '/includes/footer.php'; ?>

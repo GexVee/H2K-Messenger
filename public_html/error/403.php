@@ -1,0 +1,1 @@
+<?php require_once __DIR__ . '/../includes/header.php'; ?><section class='card'><h1>403</h1><p>Access denied.</p></section><?php require __DIR__ . '/../includes/footer.php'; ?>
